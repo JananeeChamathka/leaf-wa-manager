@@ -1,0 +1,22 @@
+{
+  "name": "wa-manager",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs --serve",
+    "test": "node build.mjs && node test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "papaparse": "^5.7.2",
+    "vite": "^8.4.6"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

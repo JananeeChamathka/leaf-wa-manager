@@ -1,1 +1,4 @@
-# leaf-wa-manager
+# Leaf WA Manager
+Run npm ci, npm test and npm start. Open http://127.0.0.1:4187. The built dist/index.html works offline for composing and managing demo contacts. WhatsApp links require internet. Fictional US sample numbers cannot receive messages. Only use consented tests. Browser storage retains contacts and up to 100 actions, including snapshots after contact deletion.
+For Vercel use Other preset, npm run build and dist output with api/send.mjs in project root's api folder. Set server-only WA_PASSWORD (random, 16+ characters), WA_TOKEN, WA_PHONE_ID (Meta test sender ID), WA_TO (comma-separated approved international digits), WA_VERSION (supported Graph version including v). Never commit credentials. For local API tests set these as process environment variables before npm start. Configure request rate limits before public API use.
+Use hello_world for the standard English test template. Free text needs an active customer conversation. Accepted by Meta is not a delivery receipt. No automatic retries.

@@ -1,0 +1,284 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leaf • WA Manager</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ffffff;color:#3a3a3a;font:15px/1.55 "Segoe UI","Nirmala UI",sans-serif}header,nav,.row,.person{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{background:#3a3a3a;color:white;padding:18px max(4%,(100% - 1180px)/2);justify-content:space-between}strong{font-size:21px;letter-spacing:-.6px}strong:before{content:'◒';color:#ffffff;margin-right:10px}main{width:min(1180px,94%);margin:30px auto}nav{margin-bottom:18px}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1px;margin:0 auto 0 0}h2{font-size:19px;margin:0 auto 0 0}small,.hint{color:#636363;font-size:13px}button,input,textarea,select,.button{font:inherit;color:inherit;background:white;border:1px solid #ffffff;border-radius:12px;padding:10px 13px;min-width:0}button,.button{cursor:pointer;font-weight:600;font-size:14px;text-decoration:none}button:hover,.button:hover{border-color:#636363}button:disabled{opacity:.5;cursor:wait}input,textarea,select{width:100%;font-size:16px}textarea{resize:vertical}label{display:block;font-weight:600;font-size:14px;margin:15px 0 6px}.primary,.active{background:#636363;color:white;border-color:transparent}.pill{background:#ffffff;color:#636363;border-radius:30px;font-weight:600;font-size:12px;padding:6px 12px}.grid{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:16px;align-items:start}section,dialog{min-width:0;background:white;border:1px solid #ffffff;border-radius:22px;padding:21px;box-shadow:0 6px 18px #3a3a3a06}dialog{width:min(420px,94%);color:inherit}dialog::backdrop{background:#3a3a3a77}.person{width:100%;text-align:left;margin:6px 0;border-color:transparent;padding:10px;flex-wrap:nowrap}.chosen{background:#ffffff;border-color:#ffffff}.avatar{background:#ffffff;color:#636363;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none}.person span:last-child{overflow-wrap:anywhere}#list{max-height:360px;overflow:auto;margin:10px 0}.tools button{font-size:13px;padding:6px 10px}.tools{margin:10px 0}.wide{width:100%;display:block;text-align:center;margin-top:14px;padding:14px}.preview{background:#ffffff;text-align:center}.phone{background:#ffffff radial-gradient(#ffffff 1px,transparent 1px) 0 0/16px 16px;border:7px solid #3a3a3a;border-radius:30px;overflow:hidden;max-width:300px;margin:16px auto;text-align:left}.top{background:#636363;color:white;padding:19px 11px;overflow-wrap:anywhere}.chat{height:300px;overflow:auto;padding:18px 11px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:#ffffff;padding:11px 14px;border-radius:15px 0 15px 15px;margin-left:12%;box-shadow:0 1px 3px #0002}.day{margin:0 auto 18px;width:max-content;background:white;border-radius:10px;padding:3px 11px;font-size:11px}.bottom{margin:10px;background:white;padding:10px;border-radius:30px;color:#636363}article{border-bottom:1px solid #ddd;padding:15px 0;overflow-wrap:anywhere}#notice{color:#636363;font-weight:600}footer{padding:20px 0}#remove{color:#3a3a3a}[hidden]{display:none!important}
+@media(max-width:950px){.grid{grid-template-columns:1fr 1.5fr}.preview{grid-column:1/-1}}@media(max-width:660px){.grid{display:flex;flex-direction:column}section{width:100%;padding:16px}main{margin:16px auto}#list{max-height:165px}h1{width:100%}header{padding:15px}.row{gap:6px}}
+:root{color-scheme:dark;--mint:#ffffff;--line:#3a3a3a;--ink:#ffffff}
+body{background:radial-gradient(ellipse at 80% 0,#3a3a3a99,transparent 46%),radial-gradient(ellipse at 0 40%,#24242480,transparent 55%),#0b0b0b;color:var(--ink);min-height:100vh}
+header{background:#141414dd;border-bottom:1px solid var(--line)}
+strong{display:flex;align-items:center;gap:10px;font-size:23px}
+strong:before{display:none}strong svg{background:var(--mint);border-radius:13px;padding:7px}
+strong small{font-size:13px;font-weight:500;letter-spacing:0;border-left:1px solid #636363;padding-left:12px}
+.pill,.chosen{background:#3a3a3a;color:var(--mint);border:1px solid #636363}
+.pill{padding:6px 11px}small,.hint,footer{color:#cccccc}
+section,dialog,.preview{background:linear-gradient(140deg,#242424,#141414 72%);border-color:var(--line);box-shadow:0 16px 40px #0b0b0b44}
+section:nth-child(2){border-color:#636363}h2{font-weight:650;letter-spacing:-.5px}
+button,.button{background:#3a3a3a;border-color:#3a3a3a;color:#ffffff;transition:.16s}
+button:hover{background:#3a3a3a;border-color:#ffffff}button:active{transform:scale(.98)}
+input,textarea,select{background:#141414;border-color:#3a3a3a;color:#ffffff;padding:13px}
+::placeholder{color:#cccccc}label{color:#ffffff}textarea{line-height:1.75;margin-bottom:5px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.primary,.active,.primary:hover,.active:hover{background:var(--mint);color:#242424;border-color:transparent}
+#action{background:linear-gradient(110deg,#ffffff,#ffffff);font-size:16px;box-shadow:0 7px 22px #ffffff1a}
+#action:hover{filter:brightness(1.08)}
+#insert{background:transparent;color:var(--mint);border:1px dashed #636363;padding:7px 12px}
+#length{margin-left:auto;font-variant-numeric:tabular-nums}
+.person:not(.chosen){background:transparent}.person:hover{background:#3a3a3a}.person.chosen{background:#3a3a3a;border-color:#636363;color:#ffffff}
+.avatar{background:#636363;color:#ffffff}.person:nth-child(2n) .avatar{background:#3a3a3a;color:#cccccc}.person:nth-child(3n) .avatar{background:#590d13;color:#cccccc}
+#remove,#error{color:#cccccc}#notice,#report{color:#ffffff}article{border-color:var(--line)}
+.preview{background:radial-gradient(ellipse at 50% 40%,#636363,transparent 70%),#141414}
+.phone{border:6px solid #0b0b0b;box-shadow:0 0 0 1px #636363,0 14px 25px #0004;background:#141414}
+.top{background:#3a3a3a;padding:15px}.chat{background:radial-gradient(#3a3a3a77 1px,transparent 1px) 0 0/15px 15px}
+.day,.bottom{background:#3a3a3a;color:#cccccc}.bubble{background:#636363;color:#ffffff}
+.bottom{font-size:13px}.tools{gap:6px}.tools button{border-radius:20px;padding:7px 11px}
+@media(max-width:660px){header{padding:12px 4%}strong{font-size:19px;gap:7px}strong small{font-size:11px;padding-left:7px}.pill{font-size:10px;padding:5px 8px}main{width:93%}nav h1{font-size:22px;width:auto}nav{gap:5px}nav button,#api,#demo{font-size:13px;padding:9px 10px}#desk section:nth-child(2){order:-1}h2{font-size:17px}textarea{height:140px}.wide{padding:13px}.hint{margin-bottom:0}.tools button{font-size:12px}section{border-radius:18px}}
+@media(max-width:365px){strong small{display:none}nav h1{width:100%}}
+/* Violet workspace */
+:root{--mint:#ffffff;--line:#3a3a3a;--ink:#ffffff}
+body{background:#080808;color:#ffffff}
+header{background:#111111;border-color:#242424}
+strong svg{background:#ffffff;transform:rotate(-8deg)}
+strong small,small,.hint,label{color:#cccccc}
+.pill{color:#ffffff;background:#4b0a11;border:1px solid #831323}
+main{margin-top:22px}
+nav{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(110deg,#500911,#980e20);padding:28px;border-radius:20px;gap:8px}
+nav:before{content:'';position:absolute;z-index:-1;inset:-55px -60px -90px 40%;background:repeating-radial-gradient(ellipse at 60% 100%,transparent 0 14px,#ffffff21 15px 16px);transform:rotate(-14deg)}
+h1{font-weight:600;letter-spacing:-1.3px}h1 small{display:block;font:600 10px/2 'Segoe UI',sans-serif;letter-spacing:2.5px;color:#ffffff}
+nav button{background:#131313}
+.grid{background:#141414;border:1px solid #3a3a3a;border-radius:22px;gap:0;align-items:stretch;overflow:hidden}
+section,section:nth-child(2),dialog,.preview{background:#141414;border:none;border-radius:0;box-shadow:none;padding:22px}
+dialog,#log{border-radius:20px}#desk section:nth-child(2){background:#191919;border-inline:1px solid #3a3a3a}
+#desk h2{display:flex;align-items:center;gap:8px;font-size:18px}
+#desk h2:before{content:'01';color:#cccccc;font:600 12px monospace;background:#770e1c;border-radius:8px;padding:7px}
+#desk section:first-child h2:before{content:'02';color:#ffffff;background:#770e1c}
+#desk .preview h2:before{content:'03';background:#770e1c;color:#ffffff}
+.grid{grid-template-columns:1.5fr 1fr 1fr}
+#desk section:nth-child(2){order:-1;border-left:none}
+button,.tools button,#insert{border-radius:30px;background:#262626;border:1px solid #3a3a3a;color:#ffffff}
+button:hover,.person:hover{background:#650d14;border-color:#d63748}
+.active,.primary,.primary:hover,.active:hover,#action{background:#a81024;color:#ffffff;box-shadow:none;border-color:transparent}
+#action{border-radius:14px;font-size:16px}
+input,textarea,select{background:#141414;border:1px solid #3a3a3a;color:white}
+#msg{padding:18px;background:#141414;line-height:1.75;border-radius:0 0 15px 15px;border-top:0;display:block;margin:0 0 12px}
+label[for=msg]{background:#141414;margin-bottom:0;padding:12px 18px;border:1px solid #3a3a3a;border-bottom-color:#353535;border-radius:15px 15px 0 0;color:#cccccc;display:flex;justify-content:space-between}
+#length{font-weight:400;font-size:12px}
+#insert{border:none;background:transparent;color:#cccccc;padding:4px}
+#remove,#error{color:#cccccc}#add{background:#a81024}
+.person{border-radius:12px}.person.chosen{background:#470d14;border-color:#ab1c2a;color:#ffffff}
+.avatar{background:#781120;color:#ffffff}.person:nth-child(2n) .avatar{background:#363636;color:#ffffff}
+.preview{background:radial-gradient(ellipse at 50% 55%,#4d0b14,transparent 75%),#141414}
+.phone{margin-top:25px;background:#141414;border-color:#0b0b0b;box-shadow:0 0 0 1px #636363,0 16px 28px #0003}
+.top,.bottom,.day{background:#242424;color:#ffffff}
+.chat{background:radial-gradient(#3a3a3a66 1px,transparent 1px) 0 0/16px 16px}
+.bubble{background:#870f1e;color:#ffffff;margin-left:6%}
+@media(max-width:1050px){.grid{grid-template-columns:1.3fr 1fr}.preview{grid-column:1/-1}}
+@media(max-width:660px){nav{padding:16px;gap:6px;border-radius:16px;margin-bottom:13px}nav h1{width:100%;font-size:26px}nav button{flex:1}main{margin-top:10px}.grid{display:flex;gap:12px;background:none;border:0;overflow:visible}section,#desk section:nth-child(2),.preview{border:1px solid #3a3a3a;border-radius:18px;padding:15px}#desk h2{font-size:16px}#demo,#api{padding:7px 9px;font-size:12px}#desk section:nth-child(2) h2:before{display:none}.tools{margin:10px 0}#msg{height:135px;padding:12px 15px}label[for=msg]{padding:9px 15px;margin-top:10px}#action{margin-top:9px}}
+@media(min-width:661px){#desk section:nth-child(2){order:0;border-left:1px solid #3a3a3a}.grid{grid-template-columns:1fr 1.4fr}#desk section:first-child h2:before{content:attr(data-num)}#desk section:nth-child(2) h2:before{content:attr(data-num)}}@media(min-width:1051px){.grid{grid-template-columns:1fr 1.5fr 1fr}}nav button.active{background:white;color:#750b18}#action{background:linear-gradient(110deg,#900d1b,#b61024);color:white}#action:hover{filter:brightness(1.2)}#add,.primary,.active,.bubble{color:white}#insert{color:white}#remove,#error{color:#ff8994}.person.chosen{border-left:4px solid #e22d42}#desk h2:before{color:white!important}strong svg{background:white}input::placeholder{color:#aaa}</style>
+<meta name="theme-color" content="#0d1423">
+<header><strong><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#940f20" stroke-width="2" stroke-linecap="round"><path d="M5 19C-1 6 12 6 21 3Q22 23 5 19ZM3 22L15 11"/></svg>Leaf <small>WA Manager</small></strong><span class=pill>● Test workspace</span></header>
+<style>
+#desk{display:flex;flex-direction:column;max-width:720px;margin:auto;gap:16px;background:transparent;border:none}
+#desk>section{width:100%;border:1px solid #383838;border-radius:20px}
+#desk>section:first-child{order:0}
+#desk>section.preview:nth-child(2){order:1}
+#desk .preview{grid-column:auto}
+#desk section:nth-child(2){border-left:none}
+#desk h2:before{display:none}
+#directory,#log{max-width:840px;margin:auto}
+#directory section,#directory dialog{position:static;width:100%;max-width:none;max-height:none;margin:0 0 14px;border:1px solid #383838;border-radius:18px;background:#191919}
+#directory #list{max-height:none}
+#add{display:none}
+nav button{padding:11px 16px}
+#compose{background:#191919;color:white}
+#compose.active{background:white;color:#760b17}
+#entries article p{white-space:pre-wrap}
+@media(max-width:760px){nav h1{width:100%}nav button{font-size:13px;flex:auto;padding:10px 6px}#desk{display:flex;flex-direction:column}#desk section{width:100%}}
+nav{overflow:clip}
+@media(max-width:480px){
+ nav{display:grid;grid-template-columns:1fr 1.23fr 1.2fr;padding:14px 9px;gap:4px}
+ nav h1{grid-column:1/-1;padding-left:6px}
+ nav button{min-width:0;font-size:clamp(11px,3.25vw,13px);padding:11px 0;white-space:nowrap}
+}
+</style>
+<main><nav><h1><small>MESSAGING STUDIO</small><span id=heading>Message desk</span></h1><button class=active id=compose>Compose</button><button id=contactsBtn>＋ Add Contact</button><button id=historyBtn>Chat History</button></nav>
+<div id=directory hidden></div>
+<div class=grid id=desk>
+<section><div class=row><h2 data-num=01>Contacts <small id=count></small></h2><button id=add class=primary>＋ Add</button></div>
+<label for=search>Search contacts</label><input id=search placeholder="Name, number or tag">
+<div id=list></div><div class="row tools"><button id=edit>Edit</button><button id=remove>Delete</button><button id=importBtn>↑ Import CSV</button></div>
+<input type=file id=file accept=".csv,text/csv" hidden><small>CSV headers: name, phone, tags<br>Separate tags with commas inside quotes.</small><div role=status id=report></div></section>
+<section><div class=row><h2 data-num=02>New message</h2><button id=demo class=active>Demo</button><button id=api>Cloud API</button></div>
+<label for=recipient>To</label><select id=recipient></select>
+<div class="row tools"><button id=greet>Greeting</button><button id=order>Order ready</button><button id=sinhala>සිංහල</button><button hidden id=hello>Meta hello_world</button></div>
+<label for=msg>Message</label><textarea id=msg rows=6 maxlength=4096>Hi {{name}}! 👋
+
+Your order is ready for pickup. What time works best for you?</textarea>
+<div class=row><button id=insert>＋ Insert name</button><small id=length></small></div>
+<div id=auth hidden><label for=password>API password</label><input id=password type=password autocomplete=off><small>Approved test numbers only. Use hello_world to start a chat, or free text within an active conversation.</small></div>
+<button id=action class="primary wide">Open WhatsApp ↗</button><p class=hint id=explain></p><div role=status id=notice></div></section>
+<section class=preview><h2>Phone preview</h2><div class=phone><div class="top row"><span class=avatar id=initial></span><b id=who></b></div><div class=chat><div class=day>TODAY</div><div class=bubble id=bubble></div></div><div class=bottom>＋ &nbsp; Message</div></div><small id=caption>Personalised preview • No message sent</small></section></div>
+<section hidden id=log><h2>Message history</h2><small>Last 100 actions on this browser. Opening WhatsApp does not confirm delivery.</small><div id=entries></div></section>
+<footer class=hint>Use fictional data or consenting test numbers only. Contacts and history stay in this browser.</footer></main>
+<dialog id=modal><form id=form><h2 id=title></h2><label for=person>Name</label><input id=person required maxlength=70><label for=number>WhatsApp number with country code</label><input id=number type=tel required placeholder="+94 7X XXX XXXX"><label for=tags>Tags, comma separated</label><input id=tags maxlength=100><p id=error role=alert></p><div class=row><button class=primary>Save contact</button><button type=button id=cancel>Cancel</button></div></form></dialog>
+<script src="./node_modules/papaparse/papaparse.min.js"></script><script>
+const $=id=>document.getElementById(id)
+const node=(tag,text,cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
+const samples=['Nimali Perera','Kasun Silva','අමායා','Ravi Kumar'].map((name,i)=>({name,phone:'1202555010'+i,tags:['Pickup','New','VIP','Wholesale'][i]}))
+let people=samples,historyRows=[],index=0,cloud=false,editing=false,busy=false
+try{const saved=JSON.parse(localStorage.getItem('leaf1'));if(saved)({people,historyRows}=saved)}catch{}
+function save(){
+ try{localStorage.setItem('leaf1',JSON.stringify({people,historyRows}))}catch{$('report').textContent='Storage unavailable. Changes are temporary.'}
+}
+const editor=$('msg')
+let draft=editor.value,previous='',slots=[]
+function message(){return editor.value}
+function paint(){
+ const name=people[index]?.name||'…'
+ slots=[]
+ previous=draft.replaceAll('{{name}}',(_,offset)=>{
+  const start=offset+slots.length*(name.length-8)
+  slots.push([start,start+name.length])
+  return name
+ })
+ if(editor.value!==previous)editor.value=previous
+}
+function updateDraft(){
+ const value=editor.value,delta=value.length-previous.length
+ let a=0,b=previous.length
+ while(a<value.length&&value[a]===previous[a])a++
+ while(b>a&&b+delta>a&&previous[b-1]===value[b+delta-1])b--
+ draft=value
+ for(const [s,e] of slots.slice().reverse()){
+  if(e>a&&s<b)continue
+  const shift=e<=a?0:delta
+  draft=draft.slice(0,s+shift)+'{{name}}'+draft.slice(e+shift)
+ }
+ const cursor=editor.selectionStart
+ paint()
+ if(value!==previous)editor.setSelectionRange(cursor+previous.length-value.length,cursor+previous.length-value.length)
+ preview()
+}
+function preview(){
+ const name=people[index]?.name||'Choose contact'
+ $('who').textContent=name;$('initial').textContent=name[0]
+ $('bubble').textContent=message()||'…';$('length').textContent=message().length+' / 4096'
+ $('action').disabled=busy||!people[index]||!message().trim()||message().length>4096
+ $('notice').textContent=''
+}
+function render(){
+ paint()
+ $('count').textContent=people.length;$('recipient').replaceChildren();$('list').replaceChildren()
+ people.forEach(({name,phone,tags},i)=>{
+  $('recipient').add(new Option(name+' · +'+phone,i))
+  if(![name,phone,tags].join(' ').toLowerCase().includes($('search').value.trim().toLowerCase()))return
+  const b=node('button','','person'+(i===index?' chosen':''))
+  const detail=node('span',name);detail.append(node('br',''),node('small',tags||'Untagged'))
+  b.append(node('span',name[0],'avatar'),detail);b.onclick=()=>{index=i;render()};$('list').append(b)
+ })
+ if(!$('list').children.length)$('list').textContent='No matches'
+ $('recipient').value=index;$('remove').disabled=$('edit').disabled=!people.length;preview()
+}
+$('search').oninput=render;$('recipient').onchange=e=>{index=Number(e.target.value);render()}
+function openForm(edit){
+ editing=edit;editIndex=index;const c=edit?people[index]:{}
+ $('title').textContent=edit?'Edit contact':'Add contact'
+ $('person').value=c.name||'';$('number').value=c.phone||'';$('tags').value=c.tags||'';$('error').textContent='';$('modal').open=true
+}
+$('add').onclick=()=>openForm(false);$('edit').onclick=()=>{openForm(true);document.documentElement.scrollTop=0};$('cancel').onclick=()=>go('compose')
+function clean(name='',phone='',tags=''){
+ name=name.trim();phone=phone.replace(/[\s()-]/g,'').replace(/^\+/,'');tags=tags.trim()
+ if(!name||name.length>70||tags.length>100||!/^[1-9]\d{7,14}$/.test(phone))return null
+ return {name,phone,tags}
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const c=clean($('person').value,$('number').value,$('tags').value)
+ if(!c)return $('error').textContent='Enter a name and 8–15 digits including country code.'
+ if(people.some((p,i)=>p.phone===c.phone&&(!editing||editIndex!==i)))return $('error').textContent='Number already exists.'
+ index=editing?editIndex:people.length
+ people[index]=c;$('search').value='';save();render();go('compose')
+}
+$('remove').onclick=()=>{if(confirm('Delete '+people[index].name+' from contacts?')){people.splice(index,1);index=0;save();render()}}
+$('importBtn').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return
+ if(file.size>500000)return $('report').textContent='Maximum CSV size is 500 KB.'
+ const result=Papa.parse(await file.text(),{header:true,delimiter:',',skipEmptyLines:'greedy',transformHeader:h=>h.trim().toLowerCase()})
+ if(result.errors.length||!['name','phone'].every(k=>result.meta.fields.includes(k)))return $('report').textContent='Check CSV headers, commas and quotes.'
+ const seen=new Set(people.map(p=>p.phone));let added=0
+ for(const row of result.data){
+  const c=clean(row.name,row.phone,row.tags)
+  if(c&&!seen.has(c.phone)){seen.add(c.phone);people.push(c);added++}
+ }
+ $('report').textContent=added+' imported, '+(result.data.length-added)+' skipped.';$('search').value='';save();render()
+}
+const templates={greet:'Hello {{name}}! How can we help today?',order:$('msg').value,sinhala:'ආයුබෝවන් {{name}}! ඔබේ ඇණවුම සූදානම්. අද ලබාගන්න පුළුවන්ද?',hello:'Meta • hello_world (English sample template)'}
+function setText(key){
+ editor.readOnly=$('insert').disabled=key==='hello';draft=templates[key];paint();preview()
+}
+for(const key of Object.keys(templates))$(key).onclick=()=>setText(key)
+editor.oninput=updateDraft;$('insert').onclick=()=>{editor.setRangeText('{{name}}',editor.selectionStart,editor.selectionEnd,'end');editor.focus();updateDraft()}
+function mode(api){
+ cloud=api;$('password').value='';$('auth').hidden=$('hello').hidden=!api
+ $('api').classList.toggle('active',api);$('demo').classList.toggle('active',!api)
+ $('action').textContent=api?'Send test message':'Open WhatsApp ↗'
+ $('explain').textContent=api?'Requires a configured server and a consenting recipient.':'Opens a draft. You decide whether to send. Sample numbers are fictional.'
+ if(!api&&$('msg').readOnly)setText('order');preview()
+}
+$('demo').onclick=()=>mode(false);$('api').onclick=()=>mode(true)
+function showLog(on){
+ $('log').hidden=!on;$('desk').hidden=on;$('compose').classList.toggle('active',!on);$('historyBtn').classList.toggle('active',on)
+ $('entries').replaceChildren()
+ for(const r of historyRows){
+  const a=node('article','');a.append(node('b',r.name+' · +'+r.phone),node('p',r.body),node('small',r.status+' · '+new Date(r.time).toLocaleString()));$('entries').append(a)
+ }
+ if(!historyRows.length)$('entries').textContent='No activity yet.'
+}
+let editIndex=0
+$('directory').append($('modal'),$('desk').firstElementChild)
+$('log').querySelector('h2').textContent='Chat History'
+const routes={compose:['compose','Message desk'],contacts:['contactsBtn','Add Contact'],history:['historyBtn','Chat History']}
+function route(){
+ const key=location.hash.replace(/^#\/?/,'')
+ const page=Object.hasOwn(routes,key)?key:'compose'
+ showLog(page==='history')
+ $('desk').hidden=page!=='compose'
+ $('directory').hidden=page!=='contacts'
+ $('heading').textContent=routes[page][1]
+ for(const [name,[id]] of Object.entries(routes))$(id).classList.toggle('active',page===name)
+ if(page==='contacts')openForm(false)
+ document.documentElement.scrollTop=0
+}
+function go(key){
+ if(location.hash==='#/'+key || (!location.hash&&key==='compose'))return
+ location.hash='/'+key
+ route()
+}
+window.onhashchange=route
+for(const [key,[id]] of Object.entries(routes))$(id).onclick=()=>go(key)
+const removeContact=$('remove').onclick
+$('remove').onclick=()=>{const before=people.length;removeContact();if(people.length!==before)openForm(false)}
+$('action').onclick=async()=>{
+ if(busy)return
+ const {name,phone}=people[index],body=message(),template=$('msg').readOnly
+ let status
+ if(!cloud){
+  const win=window.open('about:blank','_blank')
+  if(win){win.opener=null;win.location.href='https://wa.me/'+phone+'?text='+encodeURIComponent(body);status='Demo · Draft opened'}
+  else status='Demo · Popup blocked'
+ }else{
+  if(!$('password').value)return $('notice').textContent='Enter the API password.'
+  if(!confirm('Send this WhatsApp test to '+name+' (+'+phone+')?'))return
+  busy=true;preview();$('notice').textContent='Sending…'
+  const password=$('password').value;$('password').value=''
+  try{
+   const res=await fetch('/api/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password,to:phone,text:body,template})})
+   status='API · '+(await res.json()).message
+  }catch{status='API · No confirmation. Check server and WhatsApp before retrying.'}
+  busy=false;preview()
+ }
+ historyRows.unshift({name,phone,body,status,time:Date.now()});historyRows.length=Math.min(100,historyRows.length);save()
+ $('notice').textContent=status;if(!$('log').hidden)showLog(true)
+}
+document.querySelector('label[for=msg]').append($('length'))
+render();mode(false);route()
+</script></html>
